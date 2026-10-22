@@ -59,10 +59,10 @@ def build() -> None:
 
     base = base_url()
     image = base + "/assets/favicon.png"
-    same_as = [u for u in (site["shared"]["contact"]["github"], site["hero"]["secondary"]["href"]) if u.startswith("http")]
+    same_as = [site["shared"]["contact"]["github"]] + [s["href"] for s in site["shared"]["sites"]]
     seo = {
-        "title": f"{site['title']} - {site['tagline']}",
-        "description": f"{site['hero']['headline']} {site['tagline']}",
+        "title": "C2Coder - Electronics, Software and Photography",
+        "description": "C2Coder is a student maker from the Czech Republic building electronics, PCBs, Raspberry Pi and ESP32 projects, Python tools and film photography.",
         "url": base + "/",
         "type": "website",
         "image": image,
@@ -79,6 +79,7 @@ def build() -> None:
                     "description": site["tagline"],
                     "email": site["shared"]["contact"]["email"],
                     "sameAs": same_as,
+                    "jobTitle": "Student, maker, photographer",
                 },
                 {
                     "@type": "WebSite",
@@ -86,7 +87,9 @@ def build() -> None:
                     "name": site["title"],
                     "url": base + "/",
                     "inLanguage": "en",
+                    "alternateName": ["c2coder", "C2Coder.eu"],
                     "publisher": {"@id": base + "/#person"},
+                    "relatedLink": [s["href"] for s in site["shared"]["sites"]],
                 },
             ],
         }),

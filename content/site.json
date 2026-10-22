@@ -5,7 +5,12 @@
       "github": "https://github.com/C2Coder",
       "website": "https://c2coder.eu"
     },
-    "footer": {
+    "sites": [
+    {"label": "C2Coder photography", "href": "https://photo.c2coder.eu"},
+    {"label": "C2Coder links", "href": "https://link.c2coder.eu"},
+    {"label": "QR code generator", "href": "https://qr.c2coder.eu"}
+  ],
+  "footer": {
       "quote": "The best machine is the one you have"
     }
   },
