@@ -1,1 +1,9 @@
-{"categories": ["electronics", "software"], "tags": ["RP2350", "PCB", "Raspberry Pi"], "date": "2026-07", "status": "done", "link": "https://github.com/caszuu/PicoPU"}
+{
+  "categories": ["electronics", "software"],
+  "tags": ["RP2350", "KiCad", "EasyEDA", "PCIe", "USB", "DVI"],
+  "date": "2024-08",
+  "status": "wip",
+  "featured": true,
+  "github": "https://github.com/caszuu/PicoPU",
+  "live": "https://picopu.c2coder.eu"
+}
