@@ -41,8 +41,8 @@ The accent is a "copper/solder" orange - grounded in the electronics subject mat
 - **Roboto Mono** (400/500/700) - every label: nav, section tags, tags/chips, spec keys, terminal text, meta lines, footer.
 - Load both from Google Fonts as one `<link>` (see `<head>` in any template).
 - Headings use weight 900, `letter-spacing: -.01em`, `text-wrap: balance`.
-- Mono labels are always uppercase with `letter-spacing: .04em`–`.14em`.
-- Body copy max width ~58–65ch (`.hero-body`, `.prose-section p`).
+- Mono labels are always uppercase with `letter-spacing: .04em`-`.14em`.
+- Body copy max width ~58-65ch (`.hero-body`, `.prose-section p`).
 
 ## Layout primitives
 
@@ -55,7 +55,7 @@ The accent is a "copper/solder" orange - grounded in the electronics subject mat
 
 - **Masthead** (`.masthead`, `.masthead-row`, `.masthead-nav`, `.ctrl-btn`) - sticky, double-ruled bottom border, numbered nav, two text-button controls (theme + mobile menu).
 - **Mobile nav** (`.nav-overlay`) - full-screen takeover, not a dropdown. Big mono links, same numbering as desktop nav.
-- **Hero** (`.hero-grid`, `.spec-box`) - headline + body on the left (never centered), a bordered "spec box" datasheet-style aside on the right listing 2–4 key facts.
+- **Hero** (`.hero-grid`, `.spec-box`) - headline + body on the left (never centered), a bordered "spec box" datasheet-style aside on the right listing 2-4 key facts.
 - **Log entry** (`.log-entry`, `.log-id`, `.chip`, `.entry-link`) - two-column row: an id/tags meta column, then title + description + link. Used for the projects list.
 - **Status badge** (`.status-badge`, `.is-wip`) - outlined by default, solid-filled for `wip`. Use sparingly for real state, not decoration.
 - **Inventory row** (`.inv-row`, `.inv-key`, `.inv-val`) - label/value definition-list row, values joined with ` · `. Used for skills/gear/setup lists.
@@ -76,4 +76,4 @@ The accent is a "copper/solder" orange - grounded in the electronics subject mat
 3. Replace `.log-entry` (projects) with a photo-set/roll listing using the same two-column meta+content shape.
 4. Replace `.inv-row` (skills/setup) with camera/lens/gear inventory - it's already a label→value list, which is exactly what gear specs are.
 5. Decide deliberately whether to keep the copper accent (shared identity across c2coder.eu properties) or pick one new accent hue for photography - don't default to blue.
-6. Keep the structure single-language (English) at the root the same way this repo does it - no locale prefixes, no language switch in the nav.
+6. c2coder.eu itself is bilingual (Czech at `/`, English at `/en/`, switch in the masthead); a sibling site can stay single-language.

@@ -1,0 +1,165 @@
+{
+  "lang": "en",
+  "tagline": "Student, maker, photographer.",
+  "seo_title": "C2Coder - Software, Web, Electronics and Mechanical Projects",
+  "seo_description": "C2Coder is a student maker from the Czech Republic. Software, websites, PCB design and electronics, 3D printing and mechanical builds, with write-ups of how each project was made.",
+  "categories": {
+    "software": {
+      "label": "Software",
+      "title": "Software",
+      "intro": "Tools, firmware and automation. Mostly Python, C++ and JavaScript, mostly things I needed myself."
+    },
+    "web": {
+      "label": "Web",
+      "title": "Websites I made",
+      "intro": "Sites and web apps I designed, built and host myself. All of them are live, check them on desktop or phone."
+    },
+    "electronics": {
+      "label": "Electronics",
+      "title": "Electronics",
+      "intro": "PCB design in KiCad, power electronics, microcontrollers and everything around them."
+    },
+    "mechanical": {
+      "label": "Mechanical",
+      "title": "Mechanical",
+      "intro": "CAD in Onshape, 3D printing, frames, motion and things that have to fit together."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "All projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Software. Web. Electronics. Mechanical.",
+    "headline": "I build the things that are practical for me.",
+    "body": [
+      "I am a student from the Czech Republic and I do the whole thing myself: the code, the website, the circuit board and the parts that hold it together. I like understanding what I build and staying in control from the first sketch to the final deploy.",
+      "I like building my own version of things, even if it turns out worse than what I could just buy, because that is where the real learning happens. Each project here has a write-up of how I made it, so you can take whatever is useful."
+    ],
+    "primary": "Projects",
+    "secondary": "Photography"
+  },
+  "home": {
+    "all": [
+      "1 project",
+      "all {n} projects",
+      "all {n} projects"
+    ],
+    "web_title": "Websites I made",
+    "web_more": "all websites",
+    "skills_title": "What I do well",
+    "skills_intro": "It is not just about the tools, but about connecting them into something that works in practice.",
+    "setup_title": "How I work",
+    "setup_intro": "I prefer simple, affordable and repairable gear. I keep unnecessary things out of the way."
+  },
+  "skills": [
+    {
+      "title": "Software",
+      "items": [
+        "Python",
+        "C++",
+        "JavaScript",
+        "Linux",
+        "Networking"
+      ]
+    },
+    {
+      "title": "Web",
+      "items": [
+        "Flask / FastAPI",
+        "Tailwind",
+        "Plain JS",
+        "Nginx",
+        "Self-hosting"
+      ]
+    },
+    {
+      "title": "Electronics",
+      "items": [
+        "KiCad PCB design",
+        "Raspberry Pi / ESP32 / STM32",
+        "Soldering",
+        "IoT"
+      ]
+    },
+    {
+      "title": "Mechanical",
+      "items": [
+        "Onshape",
+        "3D printing",
+        "Prototyping",
+        "Prusa"
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "title": "Daily setup",
+      "items": [
+        "EndeavourOS laptop",
+        "Keychron K10"
+      ]
+    },
+    {
+      "title": "Home mini-server",
+      "items": [
+        "Intel NUC",
+        "Ubuntu Server",
+        "Syncthing",
+        "Home Assistant"
+      ]
+    },
+    {
+      "title": "Home server",
+      "items": [
+        "Intel 5 245k",
+        "Proxmox",
+        "NAS",
+        "Editing machine"
+      ]
+    },
+    {
+      "title": "Public VPS",
+      "items": [
+        "Hetzner VPS",
+        "Ubuntu Server",
+        "Nginx",
+        "Frp"
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Get in touch",
+    "lead": "If you are building something similar, need hardware help, or just want to swap ideas, send me a message.",
+    "note": "Email is fastest, GitHub is for public projects, and photography lives on the separate site."
+  },
+  "ui": {
+    "projects_title": "All projects",
+    "projects_intro": "Everything in one list, newest first.",
+    "open_log": "read the build log",
+    "open_repo": "open repository",
+    "open_live": "open site",
+    "back": "back",
+    "specs": "Spec",
+    "links": "Links",
+    "files": "Files",
+    "download": "download",
+    "github": "GitHub",
+    "live": "Live site",
+    "wip": "WIP",
+    "untranslated": "Sorry, this page is not translated to English yet, I am working on it. Below is the Czech version.",
+    "filter_all": "all",
+    "empty": "Nothing here yet.",
+    "desktop": "desktop",
+    "phone": "phone",
+    "theme_dark": "DARK",
+    "theme_light": "LIGHT",
+    "menu": "MENU",
+    "close": "CLOSE",
+    "consent": "Analytics cookies help me see how the site is used.",
+    "decline": "Decline",
+    "accept": "Accept",
+    "cookies": "Cookies"
+  }
+}

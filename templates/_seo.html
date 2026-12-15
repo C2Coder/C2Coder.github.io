@@ -2,11 +2,14 @@
 <meta name="description" content="{{ seo.description | e }}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{{ seo.url }}">
-<meta property="og:site_name" content="{{ site.title | e }}">
+{% for a in seo.alternates %}<link rel="alternate" hreflang="{{ a.lang }}" href="{{ a.url }}">
+{% endfor %}<meta property="og:site_name" content="{{ shared.title | e }}">
 <meta property="og:title" content="{{ seo.title | e }}">
 <meta property="og:description" content="{{ seo.description | e }}">
 <meta property="og:url" content="{{ seo.url }}">
 <meta property="og:type" content="{{ seo.type }}">
+<meta property="og:locale" content="{{ 'cs_CZ' if lang == 'cs' else 'en_US' }}">
 {% if seo.image %}<meta property="og:image" content="{{ seo.image }}">
-{% endif %}<meta name="twitter:card" content="{{ seo.card }}">
-<script type="application/ld+json">{{ seo.jsonld }}</script>
+{% endif %}<meta name="twitter:card" content="summary">
+{% if seo.jsonld %}<script type="application/ld+json">{{ seo.jsonld }}</script>
+{% endif %}

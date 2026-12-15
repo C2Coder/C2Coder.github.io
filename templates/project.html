@@ -1,148 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-{% include "_seo.html" %}
-<link rel="icon" href="/assets/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
-<meta name="theme-color" content="#f2f4f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1113" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
-<script>
-  (function () {
-    var saved = localStorage.getItem("theme");
-    var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
-  })();
-</script>
-</head>
-<body>
-  <header class="masthead">
-    <div class="wrap masthead-row">
-      <a href="/#home" class="wordmark">{{ site.title }}<span class="wordmark-dot">.</span></a>
-      <nav class="masthead-nav">
-        {% for item in site.nav %}
-        <a href="{{ item.href if not item.href.startswith('#') else '/' + item.href }}"><span class="nav-index">{{ "%02d"|format(loop.index) }}</span>{{ item.label }}</a>
-        {% endfor %}
-      </nav>
-      <div class="masthead-controls">
-        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Toggle theme">DARK</button>
-        <button class="ctrl-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu">MENU</button>
-      </div>
-    </div>
-    <div class="masthead-meta">{{ site.tagline }}</div>
-  </header>
-
-  <div class="nav-overlay" id="navOverlay">
-    <div class="nav-overlay-top">
-      <span class="wordmark">{{ site.title }}<span class="wordmark-dot">.</span></span>
-      <button class="ctrl-btn" id="menuClose" type="button" aria-label="Close menu">CLOSE</button>
-    </div>
-    {% for item in site.nav %}
-    <a href="{{ item.href if not item.href.startswith('#') else '/' + item.href }}"><span class="nav-index">{{ "%02d"|format(loop.index) }}</span>{{ item.label }}</a>
-    {% endfor %}
-  </div>
-
-  <main>
+{% extends "base.html" %}
+{% block main %}
     <section id="project">
       <div class="wrap">
-        <a href="/#projects" class="back-link">← back to projects</a>
+        <a href="{{ routes.projects }}" class="back-link">← {{ s.nav.projects }}</a>
         <div class="project-head">
-          <span class="section-tag">Build log</span>
+          <span class="section-tag">{% for c in cats %}<a href="{{ c.href }}">{{ c.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% if p.date %} · {{ p.date }}{% endif %}</span>
           <div class="project-head-row">
-            <h1>{{ project.title }}</h1>
-            {% if project.status == "wip" %}<span class="status-badge is-wip">WIP</span>{% endif %}
+            <h1>{{ p.title }}</h1>
+            {% if p.status == "wip" %}<span class="status-badge is-wip">{{ ui.wip }}</span>{% endif %}
           </div>
-          <p class="project-summary">{{ detail.summary }}</p>
+          <p class="project-summary">{{ p.summary }}</p>
           <div class="tag-row" style="margin-top: 18px;">
-            {% for tag in project.tags %}
-            <span class="chip">{{ tag }}</span>
-            {% endfor %}
+            {% for tag in p.tags %}<span class="chip">{{ tag }}</span>{% endfor %}
           </div>
         </div>
 
-        <div class="project-grid">
-          <div>
-            {% for section in detail.sections %}
-            <article class="prose-section">
-              <h2>{{ section.heading }}</h2>
-              <p>{{ section.body }}</p>
-            </article>
-            {% endfor %}
-          </div>
+        {% if p.untranslated %}<p class="untranslated">{{ ui.untranslated }}</p>{% endif %}
 
-          <div>
-            {% if detail.specs %}
+        {% if p.shots %}
+        <a class="devices devices-wide" href="{{ p.live }}" target="_blank" rel="noopener">
+          {% if p.shots.desktop %}<figure class="dev-desktop"><img src="{{ p.shots.desktop }}" alt="{{ p.title }} - {{ ui.desktop }}"></figure>{% endif %}
+          {% if p.shots.phone %}<figure class="dev-phone"><img src="{{ p.shots.phone }}" alt="{{ p.title }} - {{ ui.phone }}"></figure>{% endif %}
+        </a>
+        {% endif %}
+
+        <div class="project-grid">
+          <article class="prose"{% if p.untranslated %} lang="{{ alt_lang }}"{% endif %}>
+            {{ p.html }}
+          </article>
+
+          <div class="project-side">
+            {% if p.live or p.github or p.link %}
             <aside class="spec-box">
-              <p class="spec-box-label">Spec</p>
-              {% for row in detail.specs %}
-              <div class="spec-row">
-                <span class="spec-key">{{ row.key }}</span>
-                <span class="spec-val">{{ row.value }}</span>
-              </div>
+              <p class="spec-box-label">{{ ui.links }}</p>
+              {% if p.live %}<div class="file-row"><span class="file-name">{{ ui.live }}</span><a href="{{ p.live }}" target="_blank" rel="noopener" class="file-download">{{ p.live | replace('https://', '') }} ↗</a></div>{% endif %}
+              {% if p.github %}<div class="file-row"><span class="file-name">{{ ui.github }}</span><a href="{{ p.github }}" target="_blank" rel="noopener" class="file-download">{{ ui.open_repo }} ↗</a></div>{% endif %}
+              {% if p.link %}<div class="file-row"><span class="file-name">Link</span><a href="{{ p.link }}" target="_blank" rel="noopener" class="file-download">{{ p.link | replace('https://', '') }} ↗</a></div>{% endif %}
+            </aside>
+            {% endif %}
+
+            {% if p.specs %}
+            <aside class="spec-box">
+              <p class="spec-box-label">{{ ui.specs }}</p>
+              {% for k, v in p.specs %}
+              <div class="spec-row"><span class="spec-key">{{ k }}</span><span class="spec-val">{{ v }}</span></div>
               {% endfor %}
             </aside>
             {% endif %}
 
-            <aside class="spec-box" style="margin-top: 20px;">
-              <p class="file-list-label">Files</p>
-              {% if project.files %}
-              {% for file in project.files %}
-              <div class="file-row">
-                <span class="file-name">{{ file.name }}</span>
-                <a href="{{ file.href }}" class="file-download" download>download →</a>
-              </div>
+            {% if p.files %}
+            <aside class="spec-box">
+              <p class="spec-box-label">{{ ui.files }}</p>
+              {% for f in p.files %}
+              <div class="file-row"><span class="file-name">{{ f.name }} <span class="file-size">{{ f.size }}</span></span><a href="{{ f.href }}" class="file-download" download>{{ ui.download }} →</a></div>
               {% endfor %}
-              {% else %}
-              <p class="file-empty">Not published yet - check back later.</p>
-              {% endif %}
             </aside>
+            {% endif %}
           </div>
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="colophon">
-    <div class="wrap colophon-row">
-      <p class="quote">"{{ site.shared.footer.quote }}"</p>
-      <p class="meta">{% for s in site.shared.sites %}<a href="{{ s.href }}">{{ s.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
-      <p class="meta">© <span id="year"></span> <a href="{{ site.shared.contact.github }}" target="_blank" rel="noopener">{{ site.title }}</a> <button type="button" class="cookies-btn" id="cookies">Cookies</button></p>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function currentTheme() { return document.documentElement.getAttribute("data-theme"); }
-    function paintThemeButton() {
-      document.getElementById("themeToggle").textContent = currentTheme() === "dark" ? "LIGHT" : "DARK";
-    }
-    paintThemeButton();
-    document.getElementById("themeToggle").addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-      paintThemeButton();
-    });
-
-    var overlay = document.getElementById("navOverlay");
-    document.getElementById("menuToggle").addEventListener("click", function () { overlay.classList.add("open"); });
-    document.getElementById("menuClose").addEventListener("click", function () { overlay.classList.remove("open"); });
-    overlay.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () { overlay.classList.remove("open"); });
-    });
-  </script>
-  <div class="consent" id="consent" hidden>
-    <span>Analytics cookies help me see how the site is used.</span>
-    <button type="button" class="ctrl-btn" id="consent_no">Decline</button>
-    <button type="button" class="ctrl-btn ctrl-btn-accent" id="consent_yes">Accept</button>
-  </div>
-
-  <script src="/assets/js/analytics.js"></script>
-</body>
-</html>
+{% endblock %}

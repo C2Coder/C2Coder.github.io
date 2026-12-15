@@ -1,0 +1,18 @@
+{
+  "categories": [
+    "web",
+    "software"
+  ],
+  "tags": [
+    "Flask",
+    "SQLite",
+    "Tailwind",
+    "WebAuthn",
+    "Nginx"
+  ],
+  "date": "2026-12",
+  "status": "done",
+  "featured": false,
+  "draft": true,
+  "live": "https://share.c2coder.eu"
+}

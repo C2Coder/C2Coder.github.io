@@ -1,0 +1,8 @@
+#!/bin/sh
+# Retake web project screenshots that are missing or older than 30 days, add them to this commit.
+cd "$(git rev-parse --show-toplevel)" || exit 0
+PY=.venv/bin/python
+[ -x "$PY" ] || { echo "pre-commit: no .venv, skipping screenshots"; exit 0; }
+"$PY" shots.py --stale || echo "pre-commit: screenshots failed, committing anyway"
+git add content/projects/*/shots 2>/dev/null
+exit 0

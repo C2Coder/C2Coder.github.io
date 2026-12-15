@@ -1,0 +1,19 @@
+{
+  "categories": [
+    "software",
+    "electronics",
+    "mechanical"
+  ],
+  "tags": [
+    "Pick and place",
+    "KiCad",
+    "STM32",
+    "TMC2209",
+    "Marlin",
+    "OpenPnP"
+  ],
+  "date": "2026-10",
+  "status": "wip",
+  "featured": true,
+  "draft": false
+}

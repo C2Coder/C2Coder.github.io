@@ -1,57 +1,55 @@
 # c2coder.eu
 
-Source for [c2coder.eu](https://c2coder.eu) - my personal site: projects, skills,
-and the gear/setup I work with. A static site built by a small Python + Jinja2
-generator, deployed to GitHub Pages.
-
-The photography portfolio at [photo.c2coder.eu](https://photo.c2coder.eu) is a
-sibling site (`../photo.c2coder.eu` in this checkout) built the same way - see
-`DESIGN.md` for the shared visual language between the two.
+Source for [c2coder.eu](https://c2coder.eu) - my personal site: projects in software, web,
+electronics and mechanical, with write-ups of how each was made. Czech at `/`, English at
+`/en/`. Static site built by Python + Jinja2, deployed to GitHub Pages. Look and feel: `DESIGN.md`.
 
 ## Layout
 
 ```
 content/
-  site.json      # site chrome: nav, hero copy, section intros, contact block
-  projects.json  # project cards on the homepage + full /projects/<slug>/ pages
-  skills.json    # "what I do well" inventory list
-  setup.json     # "how I work" inventory list (daily rig, servers, etc.)
-templates/
-  index.html     # homepage
-  project.html   # per-project detail page, one per project with a "detail" block
-assets/          # favicon, CSS (copied into dist/ as-is)
-build.py         # renders content/*.json through templates/*.html into dist/
+  shared.json            # contact, footer sites, quote
+  cs.json, en.json       # all page texts per language: hero, categories, skills, setup, UI strings
+  projects/<slug>/
+    project.json         # categories, tags, date, status, featured, draft, live, github, link, cover
+    cs.md, en.md         # frontmatter (title, summary, specs) + write-up in Markdown
+    img/                 # images used in the write-up: ![alt](img/x.png)
+    files/               # downloads, listed on the project page automatically
+    shots/               # desktop.webp + phone.webp of the live site (shots.py)
+templates/               # base, home, list (category + all projects), web (showcase), project
+assets/                  # css, js, favicon
+build.py                 # content -> dist/
+shots.py                 # screenshots of live sites (Playwright)
+admin.py                 # local editor, 127.0.0.1:8123/admin/
+hooks/pre-commit         # retakes stale screenshots on commit
 ```
 
-## Content model
+## Projects
 
-- `content/site.json` has a `shared` block (contact info, footer quote) reused
-  across pages, and a `site` block (nav, hero, section copy).
-- Each entry in `content/projects.json` → `projects` is a project card. External
-  projects just need `title`, `description`, `tags`, `link`. Projects with their
-  own write-up need a `slug` **and** a `detail` object
-  (`{ summary, sections: [{heading, body}], specs: [{key, value}] }`, optionally
-  `files: [{name, href}]`) - that's what generates `/projects/<slug>/`. A project
-  with a `slug` but no `detail` is skipped (with a warning) rather than breaking
-  the build.
-- `skills.json` / `setup.json` are both `{ title, items: [...] }` groups rendered
-  as label → value rows.
+- `categories`: any of `software`, `web`, `electronics`, `mechanical`.
+- A project with a Markdown body gets a page (`/projekty/<slug>/`, `/en/projects/<slug>/`).
+  Without a body it is just a card linking to `link` / `live` / `github`.
+- Missing `cs.md` or `en.md`: the page shows the other language with a "not translated yet" note.
+- `draft: true` is left out of the build (shown with `--drafts` and in the admin preview).
+- `featured: true` puts it first in the homepage blocks.
+- `live` makes it a web showcase entry, with screenshots from `shots.py`.
 
-## Build & run
-
-Requires Python 3 and the packages in `requirements.txt` (`Jinja2`, `livereload`).
+## Commands
 
 ```
-make build       # renders content/*.json + templates/*.html -> dist/
-make serve       # build once, then serve dist/ on :8000
-make serve-live  # build + rebuild on every content/template/asset change, serve on :8000
+make admin       # editor + preview with drafts on 127.0.0.1:8123 (/admin/)
+make serve-live  # build + rebuild on change, 127.0.0.1:8122
+make drafts      # same, drafts included
+make build       # dist/ only
+make shots       # retake all screenshots
+make hooks       # use hooks/ as git hooks (once per clone)
 ```
 
-Equivalent to `python build.py` / `python build.py --serve`.
+Setup: `python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/playwright install chromium`.
+CI only needs `requirements.txt`.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/pages.yml`, which builds the site and
-publishes `dist/` to GitHub Pages. The custom domain (`c2coder.eu`) is set via
-the `CNAME` file at the repo root, which `build.py` copies into `dist/` on every
-build.
+Push to `main` -> `.github/workflows/pages.yml` builds and publishes `dist/`. Screenshots are
+made locally by the pre-commit hook (missing or older than 30 days) and committed, CI never
+takes them.

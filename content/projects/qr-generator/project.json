@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "web",
+    "software"
+  ],
+  "tags": [
+    "FastAPI",
+    "segno",
+    "JavaScript",
+    "Nginx"
+  ],
+  "date": "2026-10",
+  "status": "done",
+  "featured": true,
+  "draft": false,
+  "live": "https://qr.c2coder.eu"
+}

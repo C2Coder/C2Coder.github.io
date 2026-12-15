@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" width="1400" height="880"><defs><marker id="c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="2c5d9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2c5d9b"/></marker><marker id="2e7d4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d4f"/></marker><marker id="777777" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#777777"/></marker></defs><style>text{font-family:sans-serif;text-anchor:middle;fill:#222}.t{font-size:15px;font-weight:bold}.s{font-size:12.5px;fill:#444}.l{font-size:12px}</style><rect width="1400" height="880" fill="#fff"/><rect x="210" y="20" width="980" height="840" rx="10" fill="#fbfbf7" stroke="#999" stroke-width="1.5"/>
+<rect x="20" y="50" width="150" height="70" rx="5" fill="#f4f4f4" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="95.0" y="82.0" class="t">24 V PSU</text>
+<text x="95.0" y="99.0" class="s">LRS-150-24</text>
+<rect x="240" y="50" width="190" height="70" rx="5" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+<text x="335.0" y="82.0" class="t">Input protection</text>
+<text x="335.0" y="99.0" class="s">fuse, reverse FET, TVS</text>
+<rect x="520" y="50" width="170" height="70" rx="5" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+<text x="605.0" y="82.0" class="t">Buck 24 -> 5 V</text>
+<text x="605.0" y="99.0" class="s">AP63205</text>
+<rect x="760" y="50" width="130" height="70" rx="5" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+<text x="825.0" y="82.0" class="t">Power mux</text>
+<text x="825.0" y="99.0" class="s">TPS2116</text>
+<rect x="980" y="50" width="180" height="70" rx="5" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+<text x="1070.0" y="82.0" class="t">LDO 5 -> 3.3 V</text>
+<text x="1070.0" y="99.0" class="s">XC6220B331</text>
+<polyline points="170,85 240,85" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#c0392b)"/>
+<polyline points="430,85 520,85" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#c0392b)"/>
+<text x="475" y="77" class="l" fill="#c0392b">+24V</text>
+<polyline points="690,85 760,85" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#c0392b)"/>
+<polyline points="890,85 980,85" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#c0392b)"/>
+<text x="935" y="77" class="l" fill="#c0392b">+5V</text>
+<polyline points="1070,120 1070,148" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#c0392b)"/>
+<text x="1060" y="166" class="l" fill="#c0392b">+3V3: MCU, driver logic, EEPROM</text>
+<polyline points="475,85 475,148" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#c0392b)"/>
+<text x="475" y="166" class="l" fill="#c0392b">+24V: drivers, outputs</text>
+<polyline points="825,148 825,120" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#c0392b)"/>
+<text x="825" y="166" class="l" fill="#c0392b">USB VBUS</text>
+<rect x="560" y="210" width="230" height="590" rx="5" fill="#ffffff" stroke="#2c5d9b" stroke-width="2"/>
+<text x="675.0" y="462.0" class="t">STM32G0B1RET6</text>
+<text x="675.0" y="479.0" class="s">64 MHz, 512 KB flash</text>
+<text x="675.0" y="496.0" class="s">Marlin, USB CDC</text>
+<text x="675.0" y="513.0" class="s"></text>
+<text x="675.0" y="530.0" class="s">8 MHz crystal</text>
+<text x="675.0" y="547.0" class="s">BOOT + RESET buttons</text>
+<text x="675.0" y="564.0" class="s">status LED</text>
+<rect x="20" y="210" width="150" height="60" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="95.0" y="237.0" class="t">PC (ntb)</text>
+<text x="95.0" y="254.0" class="s">one USB-C cable</text>
+<rect x="240" y="210" width="190" height="60" rx="5" fill="#ffffff" stroke="#2c5d9b" stroke-width="2"/>
+<text x="335.0" y="237.0" class="t">USB hub CH334R</text>
+<text x="335.0" y="254.0" class="s">4 ports, 3 used</text>
+<polyline points="170,240 240,240" fill="none" stroke="#777777" stroke-width="2" marker-end="url(#777777)" marker-start="url(#777777)"/>
+<polyline points="430,240 560,240" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)" marker-start="url(#2c5d9b)"/>
+<text x="495" y="232" class="l" fill="#2c5d9b">USB D+ / D-</text>
+<rect x="20" y="390" width="150" height="60" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="95.0" y="417.0" class="t">Vacuum tube</text>
+<text x="95.0" y="434.0" class="s">from the PE4 tee</text>
+<rect x="240" y="390" width="190" height="60" rx="5" fill="#ffffff" stroke="#2c5d9b" stroke-width="2"/>
+<text x="335.0" y="417.0" class="t">Vacuum sensor</text>
+<text x="335.0" y="434.0" class="s">GZP6859A, divider</text>
+<polyline points="170,420 240,420" fill="none" stroke="#777777" stroke-width="2" marker-end="url(#777777)"/>
+<polyline points="430,420 560,420" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="495" y="412" class="l" fill="#2c5d9b">ADC</text>
+<rect x="20" y="300" width="150" height="60" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="95.0" y="327.0" class="t">2x camera</text>
+<text x="95.0" y="344.0" class="s">USB-A or JST-PH</text>
+<polyline points="170,330 335,330 335,270" fill="none" stroke="#777777" stroke-width="2" marker-end="url(#777777)" marker-start="url(#777777)"/>
+<rect x="240" y="480" width="190" height="60" rx="5" fill="#ffffff" stroke="#2c5d9b" stroke-width="2"/>
+<text x="335.0" y="507.0" class="t">24 V sense</text>
+<text x="335.0" y="524.0" class="s">divider</text>
+<polyline points="430,510 560,510" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="495" y="502" class="l" fill="#2c5d9b">ADC</text>
+<rect x="240" y="570" width="190" height="60" rx="5" fill="#ffffff" stroke="#2c5d9b" stroke-width="2"/>
+<text x="335.0" y="597.0" class="t">EEPROM</text>
+<text x="335.0" y="614.0" class="s">24C32, settings</text>
+<polyline points="430,600 560,600" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)" marker-start="url(#2c5d9b)"/>
+<text x="495" y="592" class="l" fill="#2c5d9b">I2C</text>
+<rect x="240" y="660" width="190" height="60" rx="5" fill="#ffffff" stroke="#2c5d9b" stroke-width="2"/>
+<text x="335.0" y="687.0" class="t">SWD header</text>
+<text x="335.0" y="704.0" class="s">debug, flashing</text>
+<polyline points="430,690 560,690" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)" marker-start="url(#2c5d9b)"/>
+<text x="495" y="682" class="l" fill="#2c5d9b">SWD</text>
+<rect x="240" y="735" width="190" height="60" rx="5" fill="#ffffff" stroke="#2c5d9b" stroke-width="2"/>
+<text x="335.0" y="762.0" class="t">Expansion header</text>
+<text x="335.0" y="779.0" class="s">24 V, 5 V, 3.3 V</text>
+<polyline points="430,765 560,765" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)" marker-start="url(#2c5d9b)"/>
+<text x="495" y="757" class="l" fill="#2c5d9b">UART, I2C, 6x GPIO</text>
+<rect x="970" y="210" width="190" height="52" rx="5" fill="#ffffff" stroke="#2e7d4f" stroke-width="2"/>
+<text x="1065.0" y="233.0" class="t">TMC2209 X</text>
+<text x="1065.0" y="250.0" class="s">UART 1, address 0</text>
+<rect x="1230" y="210" width="150" height="52" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1305.0" y="233.0" class="t">Motor X</text>
+<text x="1305.0" y="250.0" class="s">NEMA17, 1.2 A</text>
+<polyline points="790,236 970,236" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="880" y="228" class="l" fill="#2c5d9b">STEP, DIR, DIAG, UART</text>
+<polyline points="1160,236 1230,236" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#2e7d4f)"/>
+<rect x="970" y="276" width="190" height="52" rx="5" fill="#ffffff" stroke="#2e7d4f" stroke-width="2"/>
+<text x="1065.0" y="299.0" class="t">TMC2209 Y left</text>
+<text x="1065.0" y="316.0" class="s">UART 1, address 1</text>
+<rect x="1230" y="276" width="150" height="52" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1305.0" y="299.0" class="t">Motor Y left</text>
+<text x="1305.0" y="316.0" class="s">NEMA17, 1.2 A</text>
+<polyline points="790,302 970,302" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="880" y="294" class="l" fill="#2c5d9b">STEP, DIR, DIAG, UART</text>
+<polyline points="1160,302 1230,302" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#2e7d4f)"/>
+<rect x="970" y="342" width="190" height="52" rx="5" fill="#ffffff" stroke="#2e7d4f" stroke-width="2"/>
+<text x="1065.0" y="365.0" class="t">TMC2209 Y right</text>
+<text x="1065.0" y="382.0" class="s">UART 1, address 2</text>
+<rect x="1230" y="342" width="150" height="52" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1305.0" y="365.0" class="t">Motor Y right</text>
+<text x="1305.0" y="382.0" class="s">NEMA17, 1.2 A</text>
+<polyline points="790,368 970,368" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="880" y="360" class="l" fill="#2c5d9b">STEP, DIR, DIAG, UART</text>
+<polyline points="1160,368 1230,368" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#2e7d4f)"/>
+<rect x="970" y="408" width="190" height="52" rx="5" fill="#ffffff" stroke="#2e7d4f" stroke-width="2"/>
+<text x="1065.0" y="431.0" class="t">TMC2209 Z</text>
+<text x="1065.0" y="448.0" class="s">UART 1, address 3</text>
+<rect x="1230" y="408" width="150" height="52" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1305.0" y="431.0" class="t">Motor Z</text>
+<text x="1305.0" y="448.0" class="s">NEMA17, 0.5 A</text>
+<polyline points="790,434 970,434" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="880" y="426" class="l" fill="#2c5d9b">STEP, DIR, DIAG, UART</text>
+<polyline points="1160,434 1230,434" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#2e7d4f)"/>
+<rect x="970" y="474" width="190" height="52" rx="5" fill="#ffffff" stroke="#2e7d4f" stroke-width="2"/>
+<text x="1065.0" y="497.0" class="t">TMC2209 A</text>
+<text x="1065.0" y="514.0" class="s">UART 2, address 0</text>
+<rect x="1230" y="474" width="150" height="52" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1305.0" y="497.0" class="t">Motor A</text>
+<text x="1305.0" y="514.0" class="s">NEMA11, 0.4 A</text>
+<polyline points="790,500 970,500" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="880" y="492" class="l" fill="#2c5d9b">STEP, DIR, DIAG, UART</text>
+<polyline points="1160,500 1230,500" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#2e7d4f)"/>
+<rect x="970" y="548" width="190" height="52" rx="5" fill="#ffffff" stroke="#2e7d4f" stroke-width="2"/>
+<text x="1065.0" y="571.0" class="t">EN line</text>
+<text x="1065.0" y="588.0" class="s">pull-up = drivers off</text>
+<rect x="1230" y="548" width="150" height="52" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1305.0" y="571.0" class="t">E-stop (NC)</text>
+<text x="1305.0" y="588.0" class="s">opens the EN line</text>
+<polyline points="790,574 970,574" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="880" y="566" class="l" fill="#2c5d9b">EN</text>
+<polyline points="1160,574 1230,574" fill="none" stroke="#777777" stroke-width="2" marker-end="url(#777777)" marker-start="url(#777777)"/>
+<polyline points="1065,548 1065,526" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#2e7d4f)"/>
+<rect x="970" y="630" width="190" height="60" rx="5" fill="#ffffff" stroke="#2c5d9b" stroke-width="2"/>
+<text x="1065.0" y="657.0" class="t">2x MOSFET + flyback</text>
+<text x="1065.0" y="674.0" class="s">low side, 24 V</text>
+<rect x="1230" y="630" width="150" height="60" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1305.0" y="657.0" class="t">Pump, valve</text>
+<text x="1305.0" y="674.0" class="s">24 V, 8 W / 1 W</text>
+<polyline points="790,660 970,660" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="880" y="652" class="l" fill="#2c5d9b">2x PWM</text>
+<polyline points="1160,660 1230,660" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#c0392b)"/>
+<rect x="970" y="710" width="190" height="60" rx="5" fill="#ffffff" stroke="#2c5d9b" stroke-width="2"/>
+<text x="1065.0" y="737.0" class="t">2x MOSFET</text>
+<text x="1065.0" y="754.0" class="s">low side, PWM</text>
+<rect x="1230" y="710" width="150" height="60" rx="5" fill="#f4f4f4" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1305.0" y="737.0" class="t">2x ring light</text>
+<text x="1305.0" y="754.0" class="s">top, bottom</text>
+<polyline points="790,740 970,740" fill="none" stroke="#2c5d9b" stroke-width="2" marker-end="url(#2c5d9b)"/>
+<text x="880" y="732" class="l" fill="#2c5d9b">2x PWM</text>
+<polyline points="1160,740 1230,740" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#c0392b)"/>
+<text x="230" y="842" class="l" fill="#777" style="text-anchor:start">dashed = outside the board. red = power, blue = signal, green = motor</text></svg>

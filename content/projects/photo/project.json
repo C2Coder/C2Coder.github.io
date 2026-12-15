@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "web"
+  ],
+  "tags": [
+    "Python",
+    "Jinja2",
+    "Cloudflare R2",
+    "GitHub Pages"
+  ],
+  "date": "2025-09",
+  "status": "done",
+  "featured": true,
+  "draft": false,
+  "live": "https://photo.c2coder.eu",
+  "github": "https://github.com/C2Coder/photo.c2coder.eu"
+}

@@ -1,0 +1,18 @@
+{
+  "categories": [
+    "web",
+    "software"
+  ],
+  "tags": [
+    "FastAPI",
+    "WebSockets",
+    "SQLite",
+    "Tailwind",
+    "Nginx"
+  ],
+  "date": "2026-08",
+  "status": "done",
+  "featured": false,
+  "draft": true,
+  "live": "https://cah.c2coder.eu"
+}

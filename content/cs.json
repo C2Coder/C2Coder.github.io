@@ -1,0 +1,165 @@
+{
+  "lang": "cs",
+  "tagline": "Student, maker, fotograf.",
+  "seo_title": "C2Coder - software, weby, elektronika a mechanika",
+  "seo_description": "C2Coder je student a maker z Česka. Software, weby, návrh DPS a elektronika, 3D tisk a mechanické stavby, u každého projektu popis, jak vznikl.",
+  "categories": {
+    "software": {
+      "label": "Software",
+      "title": "Software",
+      "intro": "Nástroje, firmware a automatizace. Hlavně Python, C++ a JavaScript, hlavně věci, které jsem sám potřeboval."
+    },
+    "web": {
+      "label": "Weby",
+      "title": "Weby, které jsem udělal",
+      "intro": "Weby a webové aplikace, které jsem navrhl, postavil a sám hostuju. Všechny běží, vyzkoušej je na počítači i na mobilu."
+    },
+    "electronics": {
+      "label": "Elektronika",
+      "title": "Elektronika",
+      "intro": "Návrh DPS v KiCadu, výkonová elektronika, mikrokontroléry a všechno kolem nich."
+    },
+    "mechanical": {
+      "label": "Mechanika",
+      "title": "Mechanika",
+      "intro": "CAD v Onshape, 3D tisk, rámy, pohyb a věci, které do sebe musí zapadnout."
+    }
+  },
+  "nav": {
+    "home": "Úvod",
+    "projects": "Všechny projekty",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "eyebrow": "Software. Weby. Elektronika. Mechanika.",
+    "headline": "Stavím věci, které jsou pro mě praktické.",
+    "body": [
+      "Jsem student z Česka a dělám celou věc sám: kód, web, plošný spoj i díly, které to drží pohromadě. Chci rozumět tomu, co stavím, a mít to pod kontrolou od prvního náčrtu až po nasazení.",
+      "Rád si stavím vlastní verze věcí, i když to někdy dopadne hůř, než co bych si mohl koupit, protože právě tam se člověk nejvíc naučí. U každého projektu je popis, jak jsem ho dělal, tak si z toho vezmi, co se ti hodí."
+    ],
+    "primary": "Projekty",
+    "secondary": "Fotografie"
+  },
+  "home": {
+    "all": [
+      "{n} projekt",
+      "všechny {n} projekty",
+      "všech {n} projektů"
+    ],
+    "web_title": "Weby, které jsem udělal",
+    "web_more": "všechny weby",
+    "skills_title": "Co umím",
+    "skills_intro": "Nejde jen o nástroje, ale o to propojit je do něčeho, co v praxi funguje.",
+    "setup_title": "Jak pracuju",
+    "setup_intro": "Mám radši jednoduché, levné a opravitelné vybavení. Zbytečnosti mi nepřekáží."
+  },
+  "skills": [
+    {
+      "title": "Software",
+      "items": [
+        "Python",
+        "C++",
+        "JavaScript",
+        "Linux",
+        "Sítě"
+      ]
+    },
+    {
+      "title": "Weby",
+      "items": [
+        "Flask / FastAPI",
+        "Tailwind",
+        "Čistý JS",
+        "Nginx",
+        "Vlastní hosting"
+      ]
+    },
+    {
+      "title": "Elektronika",
+      "items": [
+        "Návrh DPS v KiCadu",
+        "Raspberry Pi / ESP32 / STM32",
+        "Pájení",
+        "IoT"
+      ]
+    },
+    {
+      "title": "Mechanika",
+      "items": [
+        "Onshape",
+        "3D tisk",
+        "Prototypování",
+        "Prusa"
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "title": "Každý den",
+      "items": [
+        "Notebook s EndeavourOS",
+        "Keychron K10"
+      ]
+    },
+    {
+      "title": "Domácí mini server",
+      "items": [
+        "Intel NUC",
+        "Ubuntu Server",
+        "Syncthing",
+        "Home Assistant"
+      ]
+    },
+    {
+      "title": "Domácí server",
+      "items": [
+        "Intel 5 245k",
+        "Proxmox",
+        "NAS",
+        "Stroj na střih"
+      ]
+    },
+    {
+      "title": "Veřejný VPS",
+      "items": [
+        "Hetzner VPS",
+        "Ubuntu Server",
+        "Nginx",
+        "Frp"
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Ozvi se",
+    "lead": "Jestli stavíš něco podobného, potřebuješ pomoct s hardwarem, nebo si chceš jen vyměnit nápady, napiš mi.",
+    "note": "Nejrychlejší je e-mail, GitHub je na veřejné projekty a fotky jsou na samostatném webu."
+  },
+  "ui": {
+    "projects_title": "Všechny projekty",
+    "projects_intro": "Všechno v jednom seznamu, od nejnovějšího.",
+    "open_log": "číst, jak to vzniklo",
+    "open_repo": "otevřít repozitář",
+    "open_live": "otevřít web",
+    "back": "zpět",
+    "specs": "Parametry",
+    "links": "Odkazy",
+    "files": "Soubory",
+    "download": "stáhnout",
+    "github": "GitHub",
+    "live": "Web",
+    "wip": "ROZPRACOVÁNO",
+    "untranslated": "Omlouvám se, tahle stránka zatím není přeložená do češtiny, pracuju na tom. Níže je anglická verze.",
+    "filter_all": "vše",
+    "empty": "Zatím tu nic není.",
+    "desktop": "počítač",
+    "phone": "mobil",
+    "theme_dark": "TMAVÝ",
+    "theme_light": "SVĚTLÝ",
+    "menu": "MENU",
+    "close": "ZAVŘÍT",
+    "consent": "Analytické cookies mi pomáhají vidět, jak se web používá.",
+    "decline": "Odmítnout",
+    "accept": "Přijmout",
+    "cookies": "Cookies"
+  }
+}

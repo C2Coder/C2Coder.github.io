@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "web",
+    "software"
+  ],
+  "tags": [
+    "Flask",
+    "SQLite",
+    "SVG",
+    "Nginx"
+  ],
+  "date": "2026-11",
+  "status": "done",
+  "featured": false,
+  "draft": true,
+  "live": "https://ples.c2coder.eu"
+}

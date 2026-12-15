@@ -1,0 +1,16 @@
+{
+  "categories": [
+    "web",
+    "software"
+  ],
+  "tags": [
+    "FastAPI",
+    "WebSockets",
+    "Nginx"
+  ],
+  "date": "2026-11",
+  "status": "done",
+  "featured": false,
+  "draft": true,
+  "live": "https://kviz.c2coder.eu"
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% include "_seo.html" %}
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta name="theme-color" content="#f2f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1113" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>
+  (function () {
+    var saved = localStorage.getItem("theme");
+    var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a href="{{ routes.home }}" class="wordmark">{{ shared.title }}<span class="wordmark-dot">.</span></a>
+      <nav class="masthead-nav">
+        {% for item in nav %}
+        <a href="{{ item.href }}"{% if item.key == active %} class="is-active"{% endif %}><span class="nav-index">{{ "%02d"|format(loop.index) }}</span>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="masthead-controls">
+        <a class="ctrl-btn" href="{{ alt_href }}" hreflang="{{ alt_lang }}" lang="{{ alt_lang }}">{{ 'EN' if alt_lang == 'en' else 'CZ' }}</a>
+        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Toggle theme">{{ ui.theme_dark }}</button>
+        <button class="ctrl-btn menu-btn" id="menuToggle" type="button" aria-label="Menu">{{ ui.menu }}</button>
+      </div>
+    </div>
+    <div class="masthead-meta">{{ s.tagline }}</div>
+  </header>
+
+  <div class="nav-overlay" id="navOverlay">
+    <div class="nav-overlay-top">
+      <a href="{{ routes.home }}" class="wordmark">{{ shared.title }}<span class="wordmark-dot">.</span></a>
+      <button class="ctrl-btn" id="menuClose" type="button">{{ ui.close }}</button>
+    </div>
+    {% for item in nav %}
+    <a href="{{ item.href }}"><span class="nav-index">{{ "%02d"|format(loop.index) }}</span>{{ item.label }}</a>
+    {% endfor %}
+    <a href="{{ routes.projects }}"><span class="nav-index">--</span>{{ s.nav.projects }}</a>
+    <a href="{{ alt_href }}" hreflang="{{ alt_lang }}"><span class="nav-index">--</span>{{ 'English' if alt_lang == 'en' else 'Čeština' }}</a>
+  </div>
+
+  <main>
+{% block main %}{% endblock %}
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap colophon-row">
+      <p class="quote">"{{ shared.quote }}"</p>
+      <p class="meta"><a href="{{ routes.projects }}">{{ s.nav.projects }}</a> · {% for x in shared.sites %}<a href="{{ x.href }}">{{ x.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      <p class="meta">© <span id="year"></span> <a href="{{ shared.contact.github }}" target="_blank" rel="noopener">{{ shared.title }}</a> <button type="button" class="cookies-btn" id="cookies">{{ ui.cookies }}</button></p>
+    </div>
+  </footer>
+
+  <div class="consent" id="consent" hidden>
+    <span>{{ ui.consent }}</span>
+    <button type="button" class="ctrl-btn" id="consent_no">{{ ui.decline }}</button>
+    <button type="button" class="ctrl-btn ctrl-btn-accent" id="consent_yes">{{ ui.accept }}</button>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    var themeLabels = { dark: "{{ ui.theme_light }}", light: "{{ ui.theme_dark }}" };
+    function currentTheme() { return document.documentElement.getAttribute("data-theme"); }
+    function paintThemeButton() { document.getElementById("themeToggle").textContent = themeLabels[currentTheme()]; }
+    paintThemeButton();
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      paintThemeButton();
+    });
+    var overlay = document.getElementById("navOverlay");
+    document.getElementById("menuToggle").addEventListener("click", function () { overlay.classList.add("open"); });
+    document.getElementById("menuClose").addEventListener("click", function () { overlay.classList.remove("open"); });
+    overlay.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { overlay.classList.remove("open"); });
+    });
+  </script>
+{% block scripts %}{% endblock %}
+  <script src="/assets/js/analytics.js"></script>
+</body>
+</html>

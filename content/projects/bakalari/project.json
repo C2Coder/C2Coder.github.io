@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "web",
+    "software"
+  ],
+  "tags": [
+    "FastAPI",
+    "JavaScript",
+    "PWA",
+    "Nginx"
+  ],
+  "date": "2026-09",
+  "status": "done",
+  "featured": false,
+  "draft": true,
+  "live": "https://bakalari.c2coder.eu"
+}
