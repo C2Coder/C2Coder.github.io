@@ -1,0 +1,19 @@
+{
+  "categories": [
+    "web",
+    "software"
+  ],
+  "tags": [
+    "Python",
+    "Jinja2",
+    "Flask",
+    "Playwright",
+    "GitHub Pages"
+  ],
+  "date": "2025-07",
+  "status": "done",
+  "featured": false,
+  "draft": false,
+  "live": "https://c2coder.eu",
+  "github": "https://github.com/C2Coder/c2coder.github.io"
+}

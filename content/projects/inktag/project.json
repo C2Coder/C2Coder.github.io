@@ -1,0 +1,19 @@
+{
+  "categories": [
+    "web",
+    "software",
+    "electronics"
+  ],
+  "tags": [
+    "JavaScript",
+    "Web Bluetooth",
+    "C",
+    "nRF52",
+    "E-ink"
+  ],
+  "date": "2026-11",
+  "status": "done",
+  "featured": false,
+  "draft": true,
+  "live": "https://inktag.c2coder.eu"
+}

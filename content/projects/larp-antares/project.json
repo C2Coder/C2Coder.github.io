@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "web"
+  ],
+  "tags": [
+    "Vite",
+    "Tailwind",
+    "Handlebars",
+    "JavaScript"
+  ],
+  "date": "2026-02",
+  "status": "done",
+  "featured": true,
+  "draft": false,
+  "live": "https://larp-antares.cz",
+  "github": "https://github.com/C2Coder/larp-antares-web"
+}

@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "web"
+  ],
+  "tags": [
+    "Python",
+    "Tailwind",
+    "GitHub Pages",
+    "HTML"
+  ],
+  "date": "2022-11",
+  "status": "done",
+  "featured": true,
+  "draft": false,
+  "live": "https://cyklojansky.cz",
+  "github": "https://github.com/cyklojansky/cyklojansky.github.io"
+}

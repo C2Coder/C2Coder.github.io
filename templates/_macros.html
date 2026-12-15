@@ -1,22 +1,18 @@
 {% macro entry(p, ui) %}
 <article class="log-entry" data-tags="{{ p.tags | join('|') | e }}">
-  <div class="log-meta">
-    <span class="log-id">LOG {{ "%03d"|format(p.log) }}{% if p.date %} · {{ p.date }}{% endif %}</span>
-    <div class="tag-row">
-      {% for tag in p.tags %}<span class="chip">{{ tag }}</span>{% endfor %}
-    </div>
+  <span class="log-id">LOG {{ "%03d"|format(p.log) }}{% if p.date %} · {{ p.date }}{% endif %}</span>
+  <div class="log-entry-title-row">
+    <h3><a href="{{ p.href }}"{% if p.external %} target="_blank" rel="noopener"{% endif %}>{{ p.title }}</a></h3>
+    {% if p.status == "wip" %}<span class="status-badge is-wip">{{ ui.wip }}</span>{% endif %}
   </div>
-  <div>
-    <div class="log-entry-title-row">
-      <h3><a href="{{ p.href }}"{% if p.external %} target="_blank" rel="noopener"{% endif %}>{{ p.title }}</a></h3>
-      {% if p.status == "wip" %}<span class="status-badge is-wip">{{ ui.wip }}</span>{% endif %}
-    </div>
-    <p>{{ p.summary }}</p>
+  <p>{{ p.summary }}</p>
+  <div class="tag-row">{% for tag in p.tags %}<span class="chip">{{ tag }}</span>{% endfor %}</div>
+  <div class="entry-links">
     {% if p.external %}
-    <a href="{{ p.href }}" target="_blank" rel="noopener" class="entry-link">{{ ui.open_repo if 'github.com' in p.href else ui.open_live }} →</a>
+    <a href="{{ p.href }}" target="_blank" rel="noopener" class="entry-link">{{ ui.open_repo if 'github.com' in p.href else ui.open_live }} ↗</a>
     {% else %}
     <a href="{{ p.href }}" class="entry-link">{{ ui.open_log }} →</a>
-    {% if p.live %}<a href="{{ p.live }}" target="_blank" rel="noopener" class="entry-link entry-link-2">{{ ui.open_live }} ↗</a>{% endif %}
+    {% if p.live %}<a href="{{ p.live }}" target="_blank" rel="noopener" class="entry-link">{{ ui.open_live }} ↗</a>{% endif %}
     {% endif %}
   </div>
 </article>

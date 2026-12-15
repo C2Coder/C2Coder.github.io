@@ -198,8 +198,8 @@ def build(drafts: bool = False) -> None:
                      "inLanguage": ["cs", "en"], "publisher": {"@id": base + "/#person"}},
                 ],
             },
-            blocks=[{"key": c, "cat": s["categories"][c], "href": ROUTES[lang][c], "count": len(by_cat[c]), "more": plural(s["home"]["all"], len(by_cat[c])), "list": pick(by_cat[c], 3)} for c in CATEGORIES],
-            webs=pick([v for v in by_cat["web"] if v["shots"]], 3),
+            blocks=[{"key": c, "cat": s["categories"][c], "href": ROUTES[lang][c], "count": len(by_cat[c]), "more": plural(s["home"]["all"], len(by_cat[c])), "list": pick(by_cat[c], 4)} for c in CATEGORIES],
+            webs=pick([v for v in by_cat["web"] if v["shots"]], 4),
             web_count=len(by_cat["web"]),
         )
 

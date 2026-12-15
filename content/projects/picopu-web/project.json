@@ -1,0 +1,15 @@
+{
+  "categories": [
+    "web"
+  ],
+  "tags": [
+    "Python",
+    "Jinja2",
+    "Nginx"
+  ],
+  "date": "2026-10",
+  "status": "done",
+  "featured": false,
+  "draft": true,
+  "live": "https://picopu.c2coder.eu"
+}

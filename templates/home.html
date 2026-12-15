@@ -50,37 +50,30 @@
     {% endfor %}
 
     <section id="skills">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-tag">Skills</span>
-          <h2>{{ s.home.skills_title }}</h2>
-          <p>{{ s.home.skills_intro }}</p>
-        </div>
-        <div class="inv-table">
-          {% for group in s.skills %}
-          <div class="inv-row">
-            <span class="inv-key">{{ group.title }}</span>
-            <span class="inv-val">{{ group["items"] | join(" · ") }}</span>
+      <div class="wrap two-col">
+        <div>
+          <div class="section-head">
+            <span class="section-tag">Skills</span>
+            <h2>{{ s.home.skills_title }}</h2>
+            <p>{{ s.home.skills_intro }}</p>
           </div>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <section id="setup">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-tag">Setup</span>
-          <h2>{{ s.home.setup_title }}</h2>
-          <p>{{ s.home.setup_intro }}</p>
-        </div>
-        <div class="inv-table">
-          {% for group in s.setup %}
-          <div class="inv-row">
-            <span class="inv-key">{{ group.title }}</span>
-            <span class="inv-val">{{ group["items"] | join(" · ") }}</span>
+          <div class="inv-table">
+            {% for group in s.skills %}
+            <div class="inv-row"><span class="inv-key">{{ group.title }}</span><span class="inv-val">{{ group["items"] | join(" · ") }}</span></div>
+            {% endfor %}
           </div>
-          {% endfor %}
+        </div>
+        <div id="setup">
+          <div class="section-head">
+            <span class="section-tag">Setup</span>
+            <h2>{{ s.home.setup_title }}</h2>
+            <p>{{ s.home.setup_intro }}</p>
+          </div>
+          <div class="inv-table">
+            {% for group in s.setup %}
+            <div class="inv-row"><span class="inv-key">{{ group.title }}</span><span class="inv-val">{{ group["items"] | join(" · ") }}</span></div>
+            {% endfor %}
+          </div>
         </div>
       </div>
     </section>
