@@ -8,7 +8,8 @@
   "sites": [
     {"label": "photo.c2coder.eu", "href": "https://photo.c2coder.eu"},
     {"label": "link.c2coder.eu", "href": "https://link.c2coder.eu"},
-    {"label": "qr.c2coder.eu", "href": "https://qr.c2coder.eu"}
+    {"label": "qr.c2coder.eu", "href": "https://qr.c2coder.eu"},
+    {"label": "tools.c2coder.eu", "href": "https://tools.c2coder.eu"}
   ],
   "quote": "The best machine is the one you have"
 }
