@@ -1,99 +1,62 @@
 {% extends "base.html" %}
 {% from "_macros.html" import entry, showcase %}
 {% block main %}
-    <section id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="tag-label">{{ s.hero.eyebrow }}</p>
-          <h1>{{ s.hero.headline }}</h1>
-          <div class="hero-body">
-            {% for paragraph in s.hero.body %}<p>{{ paragraph }}</p>{% endfor %}
-          </div>
-          <div class="cta-row">
-            <a href="{{ routes.projects }}" class="btn btn-solid">{{ s.hero.primary }}</a>
-            <a href="https://photo.c2coder.eu" target="_blank" rel="noopener" class="btn btn-line">{{ s.hero.secondary }}</a>
-          </div>
-        </div>
-        <aside class="spec-box">
-          {% for b in blocks %}
-          <a class="spec-row spec-link" href="{{ b.href }}">
-            <span class="spec-key">{{ "%02d"|format(loop.index) }} {{ b.cat.label }} <span class="spec-count">{{ b.count }}</span></span>
-            <span class="spec-val">{{ b.cat.intro }}</span>
-          </a>
-          {% endfor %}
-        </aside>
-      </div>
-    </section>
-
-    {% for b in blocks %}
-    <section id="{{ b.key }}">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-tag">{{ "%02d"|format(loop.index) }} {{ b.cat.label }}</span>
-          <h2>{{ b.cat.title }}</h2>
-          <p>{{ b.cat.intro }}</p>
-        </div>
-        {% if b.key == "web" and webs %}
-        <div class="showcase-list">
-          {% for p in webs %}{{ showcase(p, ui) }}{% endfor %}
-        </div>
-        {% elif b.list %}
-        <div class="log-list">
-          {% for p in b.list %}{{ entry(p, ui) }}{% endfor %}
-        </div>
-        {% else %}
-        <p class="file-empty">{{ ui.empty }}</p>
-        {% endif %}
-        {% if b.count %}<a href="{{ b.href }}" class="btn btn-line section-more">{{ b.more }} →</a>{% endif %}
-      </div>
-    </section>
+<section class="hero" id="home">
+  <div>
+    <h1>{{ s.hero.headline }}</h1>
+    {% for paragraph in s.hero.body %}<p class="lead">{{ paragraph }}</p>
     {% endfor %}
+    <div class="btns">
+      <a href="{{ routes.projects }}" class="btn primary">{{ s.hero.primary }}</a>
+      <a href="https://photo.c2coder.eu" target="_blank" rel="noopener" class="btn">{{ s.hero.secondary }}</a>
+    </div>
+  </div>
+  <nav class="panel index">
+    {% for b in blocks %}<a href="{{ b.href }}"><b>{{ b.cat.label }}</b><i>{{ b.count }}</i><span>{{ b.cat.intro }}</span></a>
+    {% endfor %}
+  </nav>
+</section>
 
-    <section id="skills">
-      <div class="wrap two-col">
-        <div>
-          <div class="section-head">
-            <span class="section-tag">Skills</span>
-            <h2>{{ s.home.skills_title }}</h2>
-            <p>{{ s.home.skills_intro }}</p>
-          </div>
-          <div class="inv-table">
-            {% for group in s.skills %}
-            <div class="inv-row"><span class="inv-key">{{ group.title }}</span><span class="inv-val">{{ group["items"] | join(" · ") }}</span></div>
-            {% endfor %}
-          </div>
-        </div>
-        <div id="setup">
-          <div class="section-head">
-            <span class="section-tag">Setup</span>
-            <h2>{{ s.home.setup_title }}</h2>
-            <p>{{ s.home.setup_intro }}</p>
-          </div>
-          <div class="inv-table">
-            {% for group in s.setup %}
-            <div class="inv-row"><span class="inv-key">{{ group.title }}</span><span class="inv-val">{{ group["items"] | join(" · ") }}</span></div>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-    </section>
+{% for b in blocks %}
+<section id="{{ b.key }}">
+  <div class="head">
+    <h2 class="title">{{ b.cat.title }}</h2>
+    <p class="lead">{{ b.cat.intro }}</p>
+  </div>
+  {% if b.key == "web" and webs %}
+  <div class="cards two">{% for p in webs %}{{ showcase(p, ui) }}{% endfor %}</div>
+  {% elif b.list %}
+  <div class="cards two">{% for p in b.list %}{{ entry(p, ui) }}{% endfor %}</div>
+  {% else %}
+  <p class="note">{{ ui.empty }}</p>
+  {% endif %}
+  {% if b.count %}<a href="{{ b.href }}" class="btn more">{{ b.more }} →</a>{% endif %}
+</section>
+{% endfor %}
 
-    <section id="contact">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-tag">{{ s.nav.contact }}</span>
-          <h2>{{ s.contact.title }}</h2>
-          <p>{{ s.contact.lead }}</p>
-        </div>
-        <div class="term-panel">
-          <div class="term-bar"><span></span><span></span><span></span></div>
-          <div class="term-body">
-            <p class="term-line"><span class="prompt">$</span>mailto <a href="mailto:{{ shared.contact.email }}">{{ shared.contact.email }}</a></p>
-            <p class="term-line"><span class="prompt">$</span>open <a href="{{ shared.contact.github }}" target="_blank" rel="noopener">{{ shared.contact.github }}</a></p>
-            <p class="term-line"><span class="prompt">$</span>open <a href="https://photo.c2coder.eu" target="_blank" rel="noopener">https://photo.c2coder.eu</a><span class="cursor-blink"></span></p>
-            <p class="term-line note"># {{ s.contact.note }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="two-col" id="skills">
+  {% for title, intro, groups in [(s.home.skills_title, s.home.skills_intro, s.skills), (s.home.setup_title, s.home.setup_intro, s.setup)] %}
+  <div class="panel"{% if loop.last %} id="setup"{% endif %}>
+    <h2 class="title">{{ title }}</h2>
+    <p class="lead">{{ intro }}</p>
+    <dl class="rows text">
+      {% for group in groups %}<dt>{{ group.title }}</dt><dd>{{ group["items"] | join(" · ") }}</dd>
+      {% endfor %}
+    </dl>
+  </div>
+  {% endfor %}
+</section>
+
+<section id="contact">
+  <div class="head">
+    <h2 class="title">{{ s.contact.title }}</h2>
+    <p class="lead">{{ s.contact.lead }}</p>
+  </div>
+  <div class="lcd">
+    <p><i>$</i>mailto <a href="mailto:{{ shared.contact.email }}">{{ shared.contact.email }}</a></p>
+    <p><i>$</i>open <a href="{{ shared.contact.github }}" target="_blank" rel="noopener">{{ shared.contact.github }}</a></p>
+    <p><i>$</i>open <a href="https://photo.c2coder.eu" target="_blank" rel="noopener">https://photo.c2coder.eu</a></p>
+    <p class="dim"># {{ s.contact.note }}</p>
+  </div>
+</section>
 {% endblock %}

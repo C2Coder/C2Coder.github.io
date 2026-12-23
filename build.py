@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -34,6 +35,12 @@ ASSET_DIRS = ["img", "files", "shots"]
 
 def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def asset_version() -> str:
+    """Goes into ?v= of css/js links, so a deploy is never mixed with cached files."""
+    files = sorted(f for f in (ROOT / "assets").rglob("*") if f.suffix in (".css", ".js"))
+    return hashlib.sha1(b"".join(f.read_bytes() for f in files)).hexdigest()[:8]
 
 
 def ld(data: dict) -> str:
@@ -156,6 +163,7 @@ def build(drafts: bool = False) -> None:
     projects = load_projects(drafts)
     base = "https://" + (ROOT / "CNAME").read_text().strip()
     image = base + "/assets/favicon.png"
+    version = asset_version()
     today = date.today().isoformat()
     sitemap: list[list[str]] = []  # each entry: alternate paths, one per language
 
@@ -176,7 +184,7 @@ def build(drafts: bool = False) -> None:
         nav.append({"label": s["nav"]["contact"], "href": ROUTES[lang]["home"] + "#contact", "key": "contact"})
         html = env.get_template(template).render(
             seo=seo, s=s, ui=s["ui"], shared=shared, lang=lang, routes=ROUTES[lang], nav=nav, active=key,
-            alt_lang=other, alt_href=alt[other], categories=CATEGORIES, **ctx,
+            alt_lang=other, alt_href=alt[other], v=version, categories=CATEGORIES, **ctx,
         )
         write(alt[lang], html)
 

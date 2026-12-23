@@ -1,63 +1,52 @@
 {% extends "base.html" %}
+{% from "_macros.html" import devices %}
 {% block main %}
-    <section id="project">
-      <div class="wrap">
-        <a href="{{ routes.projects }}" class="back-link">← {{ s.nav.projects }}</a>
-        <div class="project-head">
-          <span class="section-tag">{% for c in cats %}<a href="{{ c.href }}">{{ c.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% if p.date %} · {{ p.date }}{% endif %}</span>
-          <div class="project-head-row">
-            <h1>{{ p.title }}</h1>
-            {% if p.status == "wip" %}<span class="status-badge is-wip">{{ ui.wip }}</span>{% endif %}
-          </div>
-          <p class="project-summary">{{ p.summary }}</p>
-          <div class="tag-row" style="margin-top: 18px;">
-            {% for tag in p.tags %}<span class="chip">{{ tag }}</span>{% endfor %}
-          </div>
-        </div>
+<a href="{{ routes.projects }}" class="back">← {{ s.nav.projects }}</a>
+<div class="head">
+  <p class="small">{% for c in cats %}<a href="{{ c.href }}">{{ c.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% if p.date %} · {{ p.date }}{% endif %}</p>
+  <h1 class="sm">{{ p.title }}{% if p.status == "wip" %} <span class="badge">{{ ui.wip }}</span>{% endif %}</h1>
+  <p class="lead">{{ p.summary }}</p>
+  <div class="chips">{% for tag in p.tags %}<span class="chip">{{ tag }}</span>{% endfor %}</div>
+</div>
 
-        {% if p.untranslated %}<p class="untranslated">{{ ui.untranslated }}</p>{% endif %}
+{% if p.untranslated %}<p class="warn">{{ ui.untranslated }}</p>{% endif %}
 
-        {% if p.shots %}
-        <a class="devices devices-wide" href="{{ p.live }}" target="_blank" rel="noopener">
-          {% if p.shots.desktop %}<figure class="dev-desktop"><img src="{{ p.shots.desktop }}" alt="{{ p.title }} - {{ ui.desktop }}"></figure>{% endif %}
-          {% if p.shots.phone %}<figure class="dev-phone"><img src="{{ p.shots.phone }}" alt="{{ p.title }} - {{ ui.phone }}"></figure>{% endif %}
-        </a>
-        {% endif %}
-
-        <div class="project-grid">
-          <article class="prose"{% if p.untranslated %} lang="{{ alt_lang }}"{% endif %}>
-            {{ p.html }}
-          </article>
-
-          <div class="project-side">
-            {% if p.live or p.github or p.link %}
-            <aside class="spec-box">
-              <p class="spec-box-label">{{ ui.links }}</p>
-              {% if p.live %}<div class="file-row"><span class="file-name">{{ ui.live }}</span><a href="{{ p.live }}" target="_blank" rel="noopener" class="file-download">{{ p.live | replace('https://', '') }} ↗</a></div>{% endif %}
-              {% if p.github %}<div class="file-row"><span class="file-name">{{ ui.github }}</span><a href="{{ p.github }}" target="_blank" rel="noopener" class="file-download">{{ ui.open_repo }} ↗</a></div>{% endif %}
-              {% if p.link %}<div class="file-row"><span class="file-name">Link</span><a href="{{ p.link }}" target="_blank" rel="noopener" class="file-download">{{ p.link | replace('https://', '') }} ↗</a></div>{% endif %}
-            </aside>
-            {% endif %}
-
-            {% if p.specs %}
-            <aside class="spec-box">
-              <p class="spec-box-label">{{ ui.specs }}</p>
-              {% for k, v in p.specs %}
-              <div class="spec-row"><span class="spec-key">{{ k }}</span><span class="spec-val">{{ v }}</span></div>
-              {% endfor %}
-            </aside>
-            {% endif %}
-
-            {% if p.files %}
-            <aside class="spec-box">
-              <p class="spec-box-label">{{ ui.files }}</p>
-              {% for f in p.files %}
-              <div class="file-row"><span class="file-name">{{ f.name }} <span class="file-size">{{ f.size }}</span></span><a href="{{ f.href }}" class="file-download" download>{{ ui.download }} →</a></div>
-              {% endfor %}
-            </aside>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="project">
+  <div class="stack">
+    {% if p.shots %}<div class="panel shot">{{ devices(p, ui, false) }}</div>{% endif %}
+    <article class="panel prose"{% if p.untranslated %} lang="{{ alt_lang }}"{% endif %}>
+{{ p.html }}
+    </article>
+  </div>
+  {% if p.live or p.github or p.link or p.specs or p.files %}
+  <div class="stack side-col">
+    {% if p.live or p.github or p.link %}
+    <aside class="panel">
+      <h2>{{ ui.links }}</h2>
+      <dl class="rows text">
+        {% if p.live %}<dt>{{ ui.live }}</dt><dd><a href="{{ p.live }}" target="_blank" rel="noopener">{{ p.live | replace('https://', '') }} ↗</a></dd>{% endif %}
+        {% if p.github %}<dt>{{ ui.github }}</dt><dd><a href="{{ p.github }}" target="_blank" rel="noopener">{{ ui.open_repo }} ↗</a></dd>{% endif %}
+        {% if p.link %}<dt>Link</dt><dd><a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.link | replace('https://', '') }} ↗</a></dd>{% endif %}
+      </dl>
+    </aside>
+    {% endif %}
+    {% if p.specs %}
+    <aside class="panel">
+      <h2>{{ ui.specs }}</h2>
+      <dl class="rows text">
+        {% for k, v in p.specs %}<dt>{{ k }}</dt><dd>{{ v }}</dd>
+        {% endfor %}
+      </dl>
+    </aside>
+    {% endif %}
+    {% if p.files %}
+    <aside class="panel">
+      <h2>{{ ui.files }}</h2>
+      {% for f in p.files %}<a class="file" href="{{ f.href }}" download><b>{{ f.name }}</b><span>{{ f.size }} ↓</span></a>
+      {% endfor %}
+    </aside>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
 {% endblock %}

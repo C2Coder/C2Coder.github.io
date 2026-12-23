@@ -1,44 +1,37 @@
 {% extends "base.html" %}
 {% from "_macros.html" import entry %}
 {% block main %}
-    <section>
-      <div class="wrap">
-        <a href="{{ routes.home }}" class="back-link">← {{ ui.back }}</a>
-        <div class="section-head">
-          <h1 class="page-title">{{ heading }}</h1>
-          <p>{{ intro }}</p>
-        </div>
-        {% set tags = [] %}{% for p in items %}{% for t in p.tags %}{% if t not in tags %}{% set _ = tags.append(t) %}{% endif %}{% endfor %}{% endfor %}
-        {% if tags|length > 1 %}
-        <div class="filter-row" id="filters">
-          <button type="button" class="chip chip-btn is-on" data-tag="">{{ ui.filter_all }}</button>
-          {% for t in tags|sort %}<button type="button" class="chip chip-btn" data-tag="{{ t | e }}">{{ t }}</button>{% endfor %}
-        </div>
-        {% endif %}
-        {% if items %}
-        <div class="log-list">
-          {% for p in items %}{{ entry(p, ui) }}{% endfor %}
-        </div>
-        {% else %}
-        <p class="file-empty">{{ ui.empty }}</p>
-        {% endif %}
-      </div>
-    </section>
+<div class="head">
+  <h1 class="sm">{{ heading }}</h1>
+  <p class="lead">{{ intro }}</p>
+</div>
+{% set tags = [] %}{% for p in items %}{% for t in p.tags %}{% if t not in tags %}{% set _ = tags.append(t) %}{% endif %}{% endfor %}{% endfor %}
+{% if tags|length > 1 %}
+<div class="chips filters" id="filters">
+  <button type="button" class="chip on" data-tag="">{{ ui.filter_all }}</button>
+  {% for t in tags|sort %}<button type="button" class="chip" data-tag="{{ t | e }}">{{ t }}</button>{% endfor %}
+</div>
+{% endif %}
+{% if items %}
+<div class="cards two">{% for p in items %}{{ entry(p, ui) }}{% endfor %}</div>
+{% else %}
+<p class="note">{{ ui.empty }}</p>
+{% endif %}
 {% endblock %}
 {% block scripts %}
-  <script>
-    (function () {
-      var bar = document.getElementById("filters");
-      if (!bar) return;
-      bar.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-tag]");
-        if (!btn) return;
-        var tag = btn.dataset.tag;
-        bar.querySelectorAll("[data-tag]").forEach(function (b) { b.classList.toggle("is-on", b === btn); });
-        document.querySelectorAll(".log-entry").forEach(function (el) {
-          el.hidden = tag && el.dataset.tags.split("|").indexOf(tag) < 0;
-        });
+<script>
+  (function () {
+    var bar = document.getElementById("filters");
+    if (!bar) return;
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-tag]");
+      if (!btn) return;
+      var tag = btn.dataset.tag;
+      bar.querySelectorAll("[data-tag]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      document.querySelectorAll(".card").forEach(function (el) {
+        el.hidden = tag && el.dataset.tags.split("|").indexOf(tag) < 0;
       });
-    })();
-  </script>
+    });
+  })();
+</script>
 {% endblock %}

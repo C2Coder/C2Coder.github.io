@@ -1,23 +1,16 @@
 {% extends "base.html" %}
 {% from "_macros.html" import entry, showcase %}
 {% block main %}
-    <section>
-      <div class="wrap">
-        <a href="{{ routes.home }}" class="back-link">← {{ ui.back }}</a>
-        <div class="section-head">
-          <h1 class="page-title">{{ heading }}</h1>
-          <p>{{ intro }}</p>
-        </div>
-        <div class="showcase-list">
-          {% for p in items if p.live and p.shots %}{{ showcase(p, ui) }}{% endfor %}
-        </div>
-        {% set rest = items | rejectattr("shots") | list %}
-        {% if rest %}
-        <div class="log-list" style="margin-top: 60px;">
-          {% for p in rest %}{{ entry(p, ui) }}{% endfor %}
-        </div>
-        {% endif %}
-        {% if not items %}<p class="file-empty">{{ ui.empty }}</p>{% endif %}
-      </div>
-    </section>
+<div class="head">
+  <h1 class="sm">{{ heading }}</h1>
+  <p class="lead">{{ intro }}</p>
+</div>
+<div class="cards two">
+  {% for p in items if p.live and p.shots %}{{ showcase(p, ui) }}{% endfor %}
+</div>
+{% set rest = items | rejectattr("shots") | list %}
+{% if rest %}
+<div class="cards two rest">{% for p in rest %}{{ entry(p, ui) }}{% endfor %}</div>
+{% endif %}
+{% if not items %}<p class="note">{{ ui.empty }}</p>{% endif %}
 {% endblock %}
