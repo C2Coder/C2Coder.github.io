@@ -162,7 +162,7 @@ def build(drafts: bool = False) -> None:
     strings = {lang: load_json(CONTENT / f"{lang}.json") for lang in LANGS}
     projects = load_projects(drafts)
     base = "https://" + (ROOT / "CNAME").read_text().strip()
-    image = base + "/assets/favicon.png"
+    image = base + "/assets/icons/og.png"
     version = asset_version()
     today = date.today().isoformat()
     sitemap: list[list[str]] = []  # each entry: alternate paths, one per language
@@ -199,7 +199,7 @@ def build(drafts: bool = False) -> None:
             jsonld={
                 "@context": "https://schema.org",
                 "@graph": [
-                    {"@type": "Person", "@id": base + "/#person", "name": shared["title"], "url": base + "/", "image": image,
+                    {"@type": "Person", "@id": base + "/#person", "name": shared["title"], "url": base + "/", "image": base + "/assets/icons/icon-512.png",
                      "description": s["tagline"], "email": shared["contact"]["email"],
                      "sameAs": [shared["contact"]["github"]] + [x["href"] for x in shared["sites"]]},
                     {"@type": "WebSite", "@id": base + "/#website", "name": shared["title"], "url": base + "/",
@@ -229,6 +229,8 @@ def build(drafts: bool = False) -> None:
                  jsonld={"@context": "https://schema.org", "@type": "CreativeWork", "name": v["title"], "description": v["summary"],
                          "url": base + alt[lang], "inLanguage": lang, "author": {"@id": base + "/#person"}},
                  p=v, cats=[{"label": s["categories"][c]["label"], "href": ROUTES[lang][c]} for c in v["categories"]])
+
+    shutil.copy(ROOT / "assets" / "icons" / "favicon.ico", DIST / "favicon.ico")
 
     sitemap = [[ROUTES[l]["home"] for l in LANGS], [ROUTES[l]["projects"] for l in LANGS]]
     sitemap += [[ROUTES[l][c] for l in LANGS] for c in CATEGORIES]

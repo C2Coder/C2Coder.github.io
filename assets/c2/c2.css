@@ -63,8 +63,18 @@ a:hover { color: var(--accent-text); }
 /* header and footer: full width, content aligned with the 1240px layout */
 .bar, .foot { --side: max(24px, calc((100% - 1192px) / 2)); background: var(--paper); font-family: var(--mono); }
 .bar { border-bottom: 3px double var(--ink); padding: 14px var(--side); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.crumb { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.crumb { color: var(--mute); white-space: nowrap; margin: -6px 0 -6px -3px; padding: 6px 0 6px 3px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .crumb a { color: var(--ink); font-weight: 700; font-size: 17px; letter-spacing: -.01em; text-decoration: none; }
+/* logo in front of the site name, <html data-logo="photo"> picks another one from logo/ */
+.crumb a:first-child::before {
+  content: ""; display: inline-block; width: 30px; height: 30px; margin: -4px 8px -4px -3px; vertical-align: middle; background: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+}
+:root { --logo: url(logo/main.svg); }
+:root[data-logo="code"] { --logo: url(logo/code.svg); }
+:root[data-logo="electronics"] { --logo: url(logo/electronics.svg); }
+:root[data-logo="mechanical"] { --logo: url(logo/mechanical.svg); }
+:root[data-logo="photo"] { --logo: url(logo/photo.svg); }
 .crumb i { font-style: normal; color: var(--accent); }
 .crumb b { color: var(--ink); font-weight: 500; }
 .side { display: flex; align-items: stretch; gap: 8px; flex: none; height: 32px; }
