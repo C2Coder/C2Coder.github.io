@@ -53,7 +53,7 @@ def main() -> int:
             for name, opts in VIEWS.items():
                 ctx = browser.new_context(**opts, color_scheme="light")
                 # hide the cookie bar on my own sites
-                ctx.add_init_script("try { ['c2coder-consent', 'photo-consent', 'qr-consent', 'link-consent'].forEach(k => localStorage.setItem(k, 'no')); } catch (e) {}")
+                ctx.add_init_script("try { ['c2coder-consent', 'photo-consent', 'qr-consent', 'link-consent', 'tools-consent', 'cah-consent'].forEach(k => localStorage.setItem(k, 'no')); } catch (e) {}")
                 page = ctx.new_page()
                 try:
                     page.goto(url, wait_until="networkidle", timeout=30000)

@@ -1,12 +1,12 @@
 ---
 title: Nástroje
-summary: Malé nástroje pro elektroniku, které běží v prohlížeči.
+summary: QR kódy a malé nástroje pro elektroniku a programování, které běží v prohlížeči.
 specs:
   Stack: Python, JavaScript
   Hosting: Hetzner VPS, nginx
   Licence: MIT
 ---
-Sbírka malých nástrojů, které jsem potřeboval při práci s elektronikou: barevný kód rezistorů, šířka cesty na PCB (IPC-2221), rezistor k LED, filtry RC, RL a LC s Bodeho grafem a kondenzátory ke krystalu. Je česky a anglicky.
+Sbírka malých nástrojů, které jsem potřeboval při práci s elektronikou a programování: generátor QR kódů, barevný kód rezistorů, šířka cesty na PCB (IPC-2221), rezistor k LED, filtry RC, RL a LC s Bodeho grafem, kondenzátory ke krystalu a další. Je česky a anglicky.
 
 Vše běží v prohlížeči, nic se neposílá na server. Vstupy berou předpony SI (`4k7`, `100n`) a desetinnou čárku.
 

@@ -11,7 +11,7 @@
   ],
   "date": "2026-10",
   "status": "done",
-  "featured": true,
-  "draft": false,
+  "featured": false,
+  "draft": true,
   "live": "https://qr.c2coder.eu"
 }

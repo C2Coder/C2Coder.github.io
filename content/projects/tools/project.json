@@ -10,8 +10,8 @@
   ],
   "date": "2026-12",
   "status": "done",
-  "featured": false,
-  "draft": true,
+  "featured": true,
+  "draft": false,
   "live": "https://tools.c2coder.eu",
   "github": "https://github.com/C2Coder/tools"
 }
