@@ -30,6 +30,14 @@ ROUTES = {
         "software": "/en/software/", "web": "/en/web/", "electronics": "/en/electronics/", "mechanical": "/en/mechanical/",
     },
 }
+# old urls that Google still has; GitHub Pages can't do a 301, so these are instant meta refresh pages
+REDIRECTS = {
+    "/projects/": "/en/projects/",
+    "/projects/portable-power-supply/": "/en/projects/portable-power-supply/",
+    "/projects/diy-photography-light/": "/en/projects/diy-photography-light/",
+    "/projekty/qr-generator/": "https://qr.c2coder.eu/cs/",
+    "/en/projects/qr-generator/": "https://qr.c2coder.eu/en/",
+}
 ASSET_DIRS = ["img", "files", "shots"]
 
 
@@ -229,6 +237,10 @@ def build(drafts: bool = False) -> None:
                  jsonld={"@context": "https://schema.org", "@type": "CreativeWork", "name": v["title"], "description": v["summary"],
                          "url": base + alt[lang], "inLanguage": lang, "author": {"@id": base + "/#person"}},
                  p=v, cats=[{"label": s["categories"][c]["label"], "href": ROUTES[lang][c]} for c in v["categories"]])
+
+    for old, new in REDIRECTS.items():
+        url = new if new.startswith("https://") else base + new
+        write(old, f'<!DOCTYPE html>\n<title>C2Coder</title>\n<meta http-equiv="refresh" content="0; url={url}">\n<link rel="canonical" href="{url}">\n<a href="{url}">{url}</a>\n')
 
     shutil.copy(ROOT / "assets" / "icons" / "favicon.ico", DIST / "favicon.ico")
 
